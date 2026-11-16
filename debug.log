@@ -6861,3 +6861,132 @@ WARNING 2026-10-25 18:56:59,098 log Not Found: /media/hraci/kapela.jpeg
 WARNING 2026-10-25 18:57:31,826 log Not Found: /media/hraci/kapela.jpeg
 WARNING 2026-10-25 18:58:15,401 log Not Found: /media/hraci/kapela.jpeg
 WARNING 2026-10-25 18:58:26,030 log Not Found: /media/hraci/kapela.jpeg
+INFO 2026-10-25 19:22:01,780 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:21:22,427 autoreload Watching for file changes with StatReloader
+WARNING 2026-11-06 18:21:31,103 log Not Found: /favicon.ico
+ERROR 2026-11-06 18:22:32,355 log Internal Server Error: /kaminka/domluva-zapasu/
+Traceback (most recent call last):
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: tenis_app_navrhterminu
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jchar\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jchar\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jchar\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\jchar\djangoSport\tenis_app\views.py", line 1203, in domluva_zapasu_view
+    return render(request, 'tenis_app/domluva_zapasu.html', {
+        'form': form, 'zapasy': zapasy, 'navrhy': navrhy,
+        'hrac_ids': set(hraci.values_list('id', flat=True)),
+    })
+  File "C:\Users\jchar\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\template\defaulttags.py", line 199, in render
+    len_values = len(values)
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\models\query.py", line 368, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\models\query.py", line 1954, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\jchar\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: tenis_app_navrhterminu
+INFO 2026-11-06 18:25:56,837 autoreload C:\Users\jchar\djangoSport\tenis_app\models.py changed, reloading.
+INFO 2026-11-06 18:25:59,182 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:26:17,216 autoreload C:\Users\jchar\djangoSport\tenis_app\admin.py changed, reloading.
+INFO 2026-11-06 18:26:19,469 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:26:39,941 autoreload C:\Users\jchar\djangoSport\tenis_app\views.py changed, reloading.
+INFO 2026-11-06 18:26:42,138 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:26:46,579 autoreload C:\Users\jchar\djangoSport\tenis_app\urls.py changed, reloading.
+INFO 2026-11-06 18:26:48,887 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:27:30,769 autoreload C:\Users\jchar\djangoSport\tenis_app\admin.py changed, reloading.
+INFO 2026-11-06 18:27:33,027 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:27:34,649 autoreload C:\Users\jchar\djangoSport\tenis_app\forms.py changed, reloading.
+INFO 2026-11-06 18:27:36,886 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:27:52,236 autoreload C:\Users\jchar\djangoSport\tenis_app\admin.py changed, reloading.
+INFO 2026-11-06 18:27:54,486 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:27:58,224 autoreload C:\Users\jchar\djangoSport\tenis_app\forms.py changed, reloading.
+INFO 2026-11-06 18:28:00,509 autoreload Watching for file changes with StatReloader
+INFO 2026-11-06 18:28:22,285 autoreload C:\Users\jchar\djangoSport\tenis_app\forms.py changed, reloading.
+INFO 2026-11-06 18:28:24,572 autoreload Watching for file changes with StatReloader
+WARNING 2026-11-06 18:29:13,305 log Not Found: /kaminka/domluva-zapasu/
+INFO 2026-11-06 18:29:21,847 views Uživatel jiri-charousek si prohlíží soutìž: Zima 26/27 - C
+INFO 2026-11-06 18:29:24,942 views Uživatel jiri-charousek si prohlíží soutìž: Léto 2026 - A
+INFO 2026-11-06 18:29:26,870 views Uživatel jiri-charousek si prohlíží soutìž: Zima 26/27 - C
+INFO 2026-11-16 07:54:16,845 autoreload Watching for file changes with StatReloader

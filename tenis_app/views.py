@@ -630,11 +630,16 @@ def editovat_vysledek(request, pk):
         if form.is_valid():
             zapas_obj = form.save(commit=False)
             
-            # Určení stavu odehráno na základě uložených setů
-            je_odehrano = (zapas_obj.sety_domaci is not None and zapas_obj.sety_hoste is not None)
+            # Stav a datum určujeme podle skutečně zadaných setů.
+            je_odehrano = any(
+                zapas_obj.dej_body_ze_setu(set_vysledek) != (0, 0)
+                for set_vysledek in (zapas_obj.set1, zapas_obj.set2, zapas_obj.set3)
+            )
             
             if je_odehrano:
                 zapas_obj.odehrano = True
+                if not zapas_obj.datum:
+                    zapas_obj.datum = timezone.localdate()
             else:
                 zapas_obj.odehrano = False
                 zapas_obj.datum = None  # Pokud není odehráno, datum resetujeme
@@ -1064,7 +1069,7 @@ def hraci_prehled(request):
         hraci = hraci.filter(souteze__id=soutez_id)
         vybrana_soutez = Soutez.objects.filter(id=soutez_id).first()
 
-    recent_logs = SystemLog.objects.all()[:15]  # posledních 15 záznamů
+    recent_logs = SystemLog.objects.all()[:50]  # posledních 15 záznamů
 
     context = {
         'hraci': hraci,
