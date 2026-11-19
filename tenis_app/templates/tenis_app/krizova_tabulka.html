@@ -86,17 +86,20 @@
 
 <div class="history-container">
     <h2 style="border-bottom: 2px solid var(--navy); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
-        <span>
+        <div>
             📅 {% if vybrany_hrac %}
                 Zápasy hráče: <strong>{{ vybrany_hrac.jmeno }}</strong>
                 <span style="margin-left: 15px; font-size: 0.9rem;">
                     <a href="{% url 'editovat_hrace' vybrany_hrac.id %}" title="Upravit hráče" style="text-decoration: none;">✏️</a>
-                    <a href="{% url 'smazat_hrace' vybrany_hrac.id %}" title="Smazat hráče" style="text-decoration: none; margin-left: 5px;">🗑️</a>
+                    <form method="post" action="{% url 'smazat_hrace' vybrany_hrac.id %}" style="display: inline; margin-left: 5px;" onsubmit="return confirm('Opravdu smazat tento profil hráče?');">
+                        {% csrf_token %}
+                        <button type="submit" title="Smazat hráče" style="border: 0; background: transparent; padding: 0; cursor: pointer;">🗑️</button>
+                    </form>
                 </span>
             {% else %}
                 Historie všech zápasů
             {% endif %}
-        </span>
+        </div>
         
         {% if vybrany_hrac %}
             <a href="{% url 'liga_'|add:liga_nazev|lower %}" style="font-size: 0.8rem; color: var(--clay); text-decoration: none; font-weight: normal;">❌ Zrušit filtr</a>

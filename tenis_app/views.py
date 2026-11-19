@@ -13,6 +13,7 @@ from django.http import HttpResponse, HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 
 from zebricek_app.models import ZebricekPozice
@@ -471,6 +472,14 @@ def zadat_vysledek(request):
         form = ZapasForm(request.POST)
         if form.is_valid():
             zapas = form.save(commit=False)
+            ucastnici = (
+                zapas.hrac_domaci.user_id == request.user.id
+                or zapas.hrac_domaci.druhy_user_id == request.user.id
+                or zapas.hrac_hoste.user_id == request.user.id
+                or zapas.hrac_hoste.druhy_user_id == request.user.id
+            )
+            if not (ucastnici or request.user.is_staff or request.user.is_superuser):
+                return HttpResponseForbidden("Výsledek může zadat pouze účastník zápasu nebo správce.")
             zapas.soutez = soutez_obj
             zapas.odehrano = True
             
@@ -785,8 +794,11 @@ def editovat_hrace(request, pk):
 
 
 @login_required
+@require_POST
 def smazat_hrace(request, pk):
     hrac = get_object_or_404(Hrac, pk=pk)
+    if not (hrac.user_id == request.user.id or hrac.druhy_user_id == request.user.id or request.user.is_staff or request.user.is_superuser):
+        return HttpResponseForbidden("Nemáte oprávnění smazat tento profil hráče.")
     hrac.delete()
     return redirect('tenis_app:hraci_prehled')
 
