@@ -6994,3 +6994,15 @@ INFO 2026-11-19 11:33:58,949 autoreload Watching for file changes with StatReloa
 INFO 2026-11-19 12:48:23,509 autoreload Watching for file changes with StatReloader
 INFO 2026-11-19 12:49:05,848 views Uživatel jchar si prohlíží soutìž: Léto 2026 - B
 INFO 2026-11-19 12:53:05,772 autoreload Watching for file changes with StatReloader
+INFO 2026-11-29 14:01:29,734 autoreload Watching for file changes with StatReloader
+INFO 2026-11-29 20:49:00,088 autoreload C:\Users\jchar\djangoSport\tenis_app\views.py changed, reloading.
+INFO 2026-11-29 20:49:05,005 autoreload Watching for file changes with StatReloader
+INFO 2026-11-29 20:49:59,849 autoreload C:\Users\jchar\djangoSport\tenis_app\views.py changed, reloading.
+INFO 2026-11-29 20:50:02,072 autoreload Watching for file changes with StatReloader
+INFO 2026-11-29 21:10:37,700 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - C
+INFO 2026-11-29 21:10:40,521 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - D
+INFO 2026-11-29 21:10:41,741 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - Ženy
+INFO 2026-11-29 21:10:42,883 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - A
+WARNING 2026-11-29 21:13:52,918 log Not Found: /admin/provozni_statistiky
+INFO 2026-11-29 21:14:59,484 autoreload C:\Users\jchar\djangoSport\tenis_app\views.py changed, reloading.
+INFO 2026-11-29 21:15:01,797 autoreload Watching for file changes with StatReloader

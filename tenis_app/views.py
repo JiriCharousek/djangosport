@@ -6,6 +6,7 @@ from datetime import date
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.db.models import F, Q
@@ -21,6 +22,7 @@ from zebricek_app.views import aktualizuj_pozice_zebricku
 
 from .forms import HracForm, ZapasForm
 from .models import Hrac, Soutez, Zapas, SystemLog
+from .traffic_stats import get_traffic_stats, record_competition_view
 
 logger = logging.getLogger(__name__)
 
@@ -336,6 +338,11 @@ def tenis_index(request):
     return render(request, 'index.html', context)
 
 
+@user_passes_test(lambda user: user.is_superuser)
+def provozni_statistiky(request):
+    return render(request, 'tenis_app/provozni_statistiky.html', get_traffic_stats(days=30))
+
+
 @login_required
 def detail_souteze(request, soutez_slug):
     soutez = get_object_or_404(Soutez, slug=soutez_slug)
@@ -454,6 +461,7 @@ def detail_souteze(request, soutez_slug):
 
     context['statistiky_ligy'] = statistiky_ligy
 
+    record_competition_view(request.user, soutez)
     if soutez.typ == '2K':
         return render(request, 'tenis_app/dvoukolova_tabulka.html', context)
     return render(request, 'tenis_app/tabulka_5ti_lig.html', context)

@@ -31,3 +31,6 @@ local_settings.py
 
 # OS files
 .DS_Store
+
+# Runtime traffic statistics (persisted separately)
+database/traffic_stats/

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Statistika provozu{% endblock %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 0 auto;">
+    <h1>Statistika provozu</h1>
+    <p>Otevření detailů soutěží za posledních {{ days }} dní. Záznamy se ukládají od nasazení této funkce.</p>
+
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0;">
+        <div style="background: white; border: 1px solid #dcdde1; border-radius: 8px; padding: 18px 24px;">
+            <div style="color: #64748b;">Otevření soutěží</div>
+            <strong style="font-size: 1.8rem;">{{ total_views }}</strong>
+        </div>
+        <div style="background: white; border: 1px solid #dcdde1; border-radius: 8px; padding: 18px 24px;">
+            <div style="color: #64748b;">Aktivní uživatelé</div>
+            <strong style="font-size: 1.8rem;">{{ unique_users }}</strong>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+        <section style="background: white; border: 1px solid #dcdde1; border-radius: 8px; padding: 18px;">
+            <h2>Podle soutěže</h2>
+            {% if competition_rows %}
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead><tr><th style="text-align: left;">Soutěž</th><th style="text-align: right;">Otevření</th></tr></thead>
+                <tbody>
+                {% for row in competition_rows %}
+                    <tr><td style="padding: 7px 0;">{{ row.name }}</td><td style="text-align: right;">{{ row.views }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}<p>Zatím nejsou zaznamenané návštěvy.</p>{% endif %}
+        </section>
+
+        <section style="background: white; border: 1px solid #dcdde1; border-radius: 8px; padding: 18px;">
+            <h2>Podle uživatele</h2>
+            {% if user_rows %}
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead><tr><th style="text-align: left;">Uživatel</th><th style="text-align: right;">Otevření</th></tr></thead>
+                <tbody>
+                {% for row in user_rows %}
+                    <tr><td style="padding: 7px 0;">{{ row.name }}</td><td style="text-align: right;">{{ row.views }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}<p>Zatím nejsou zaznamenané návštěvy.</p>{% endif %}
+        </section>
+
+        <section style="background: white; border: 1px solid #dcdde1; border-radius: 8px; padding: 18px;">
+            <h2>Po dnech</h2>
+            {% if daily_rows %}
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead><tr><th style="text-align: left;">Datum</th><th style="text-align: right;">Otevření</th></tr></thead>
+                <tbody>
+                {% for row in daily_rows %}
+                    <tr><td style="padding: 7px 0;">{{ row.date }}</td><td style="text-align: right;">{{ row.views }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}<p>Zatím nejsou zaznamenané návštěvy.</p>{% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

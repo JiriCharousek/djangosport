@@ -378,6 +378,12 @@
         {% endif %}
 
         {% if user.is_superuser %}
+        <div class="nav-section">
+            <a href="{% url 'tenis_app:provozni_statistiky' %}" class="nav-link">📊 Statistika provozu</a>
+        </div>
+        {% endif %}
+
+        {% if user.is_superuser %}
         <div class="nav-section" style="border-top: 1px solid #334155; padding-top: 20px; margin-top: 20px;">
             <h3 class="nav-title" style="color: #fbbf24;">🔧 DB SERVIS</h3>
             <ul class="nav-list">
