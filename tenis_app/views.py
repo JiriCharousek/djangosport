@@ -42,6 +42,17 @@ def secti_gemy(set_str):
         return 0, 0
 
 
+def sety_pro_zapocitani_gemu(zapas):
+    """Vrátí běžné sety; rozhodující tiebreak do počtu gamů nepatří."""
+    set3 = (zapas.set3 or '').strip()
+    allowed_scores = {score for score, _label in Zapas.VYSLEDKY_SETU}
+    if set3 in ('', '0:0') and zapas.tiebreak_set3:
+        return [zapas.set1, zapas.set2]
+    if set3 not in allowed_scores and set3 not in ('', '0:0'):
+        return [zapas.set1, zapas.set2]
+    return [zapas.set1, zapas.set2, zapas.set3]
+
+
 from tenis_app.models import Soutez, Hrac, Zapas
 from itertools import combinations
 
@@ -162,7 +173,7 @@ def vypocitej_tabulku_dat(soutez, request=None):
                 _, bh = z.ziskej_body()
                 h.pocet_bodu += bh
 
-            for set_str in [z.set1, z.set2, z.set3]:
+            for set_str in sety_pro_zapocitani_gemu(z):
                 g_d, g_h = secti_gemy(set_str)
                 if z.hrac_domaci == h:
                     h.g_v += g_d
@@ -414,7 +425,7 @@ def detail_souteze(request, soutez_slug):
         data_hracu[h_id]['sety_ziskane'] += zapas.sety_hoste
         data_hracu[h_id]['sety_ztracene'] += zapas.sety_domaci
         
-        for set_pole in [zapas.set1, zapas.set2, zapas.set3]:
+        for set_pole in sety_pro_zapocitani_gemu(zapas):
             g_d, g_h = secti_gemy(set_pole)
             data_hracu[d_id]['gemy_ziskane'] += g_d
             data_hracu[d_id]['gemy_ztracene'] += g_h
@@ -584,7 +595,7 @@ def prehled_vsech_zapasu(request):
         data_hracu[h_id]['sety_ziskane'] += zapas.sety_hoste
         data_hracu[h_id]['sety_ztracene'] += zapas.sety_domaci
         
-        for set_pole in [zapas.set1, zapas.set2, zapas.set3]:
+        for set_pole in sety_pro_zapocitani_gemu(zapas):
             g_d, g_h = secti_gemy(set_pole)
             data_hracu[d_id]['gemy_ziskane'] += g_d
             data_hracu[d_id]['gemy_ztracene'] += g_h
@@ -651,7 +662,7 @@ def editovat_vysledek(request, pk):
             je_odehrano = any(
                 zapas_obj.dej_body_ze_setu(set_vysledek) != (0, 0)
                 for set_vysledek in (zapas_obj.set1, zapas_obj.set2, zapas_obj.set3)
-            )
+            ) or bool(zapas_obj.tiebreak_set3 and (zapas_obj.set3 or '0:0') == '0:0')
             
             if je_odehrano:
                 zapas_obj.odehrano = True
@@ -1018,7 +1029,7 @@ def prehled_aktualnich_zapasu(request):
         data_hracu[h_id]['sety_ziskane'] += zapas.sety_hoste
         data_hracu[h_id]['sety_ztracene'] += zapas.sety_domaci
         
-        for set_pole in [zapas.set1, zapas.set2, zapas.set3]:
+        for set_pole in sety_pro_zapocitani_gemu(zapas):
             g_d, g_h = secti_gemy(set_pole)
             data_hracu[d_id]['gemy_ziskane'] += g_d
             data_hracu[d_id]['gemy_ztracene'] += g_h

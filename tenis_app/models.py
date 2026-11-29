@@ -142,15 +142,38 @@ class Zapas(models.Model):
             soucet = (self.hrac_domaci.id or 0) + (self.hrac_hoste.id or 0)
             self.mice_bere_domaci = (soucet % 2 == 0)
 
-        # 2. VÝPOČET SKÓRE (Vaše stávající logika)
+        # 2. Výpočet setů a gamů. Body rozhodujícího tiebreaku
+        # započítají set, ale nikoli gamy.
         sd, sh = 0, 0
         gd, gh = 0, 0
-        for s in [self.set1, self.set2, self.set3]:
+        for s in [self.set1, self.set2]:
             d, h = self.dej_body_ze_setu(s)
             gd += d
             gh += h
-            if d > h: sd += 1
-            elif h > d: sh += 1
+            if d > h:
+                sd += 1
+            elif h > d:
+                sh += 1
+
+        third_score = (self.set3 or '').strip()
+        third_d, third_h = self.dej_body_ze_setu(third_score)
+        allowed_scores = {score for score, _label in self.VYSLEDKY_SETU}
+        if third_d or third_h:
+            if third_score in allowed_scores:
+                gd += third_d
+                gh += third_h
+            # Skóre mimo nabídku je starší ručně zadaný supertiebreak:
+            # výsledek rozhodne set, ale do gamů se nezapočítá.
+            if third_d > third_h:
+                sd += 1
+            elif third_h > third_d:
+                sh += 1
+        else:
+            tie_d, tie_h = self.dej_body_ze_setu(self.tiebreak_set3)
+            if tie_d > tie_h:
+                sd += 1
+            elif tie_h > tie_d:
+                sh += 1
         
         self.sety_domaci = sd
         self.sety_hoste = sh
@@ -170,6 +193,13 @@ class Zapas(models.Model):
         # 3. ULOŽENÍ DO DATABÁZE
         super().save(*args, **kwargs)
 
+
+    @property
+    def set3_zobrazeni(self):
+        set3 = (self.set3 or '').strip()
+        if set3 in ('', '0:0') and self.tiebreak_set3:
+            return f'TB {self.tiebreak_set3}'
+        return set3
 
     def ziskej_body(self):
         if not self.odehrano: return 0, 0

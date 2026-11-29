@@ -7006,3 +7006,7 @@ INFO 2026-11-29 21:10:42,883 views Uživatel jchar si prohlíží soutìž: Zima 26/27
 WARNING 2026-11-29 21:13:52,918 log Not Found: /admin/provozni_statistiky
 INFO 2026-11-29 21:14:59,484 autoreload C:\Users\jchar\djangoSport\tenis_app\views.py changed, reloading.
 INFO 2026-11-29 21:15:01,797 autoreload Watching for file changes with StatReloader
+INFO 2026-11-29 21:50:32,844 autoreload Watching for file changes with StatReloader
+INFO 2026-11-29 21:50:37,149 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - D
+INFO 2026-11-29 21:51:17,172 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - A
+INFO 2026-11-29 21:51:30,930 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - A

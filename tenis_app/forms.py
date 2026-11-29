@@ -41,16 +41,36 @@ class ZapasForm(forms.ModelForm):
         user = kwargs.pop('user', None) 
         super().__init__(*args, **kwargs)
 
-        # Vaše stávající úprava pro set3
-        self.fields['set3'] = forms.CharField(
-            widget=forms.TextInput(attrs={
-                'placeholder': 'např. 10:8',
-                'style': 'width: 100px; text-align: center;',
+        # Třetí běžný set se vybírá stejně jako první dva.
+        self.fields['set3'] = forms.ChoiceField(
+            choices=Zapas.VYSLEDKY_SETU,
+            widget=forms.Select(attrs={
+                'style': 'width: 100%; text-align: center;',
                 'class': 'form-control'
             }),
             initial='0:0',
             required=False
         )
+        self.fields['tiebreak_set3'].widget.attrs.update({
+            'placeholder': 'např. 10:6 nebo 7:5',
+            'style': 'width: 100%; text-align: center;',
+            'class': 'form-control'
+        })
+
+        # Starší supertiebreaky byly ručně zadané do set3. Při editaci
+        # nabídneme jejich převod do správného pole.
+        instance = kwargs.get('instance')
+        if instance and instance.pk:
+            legacy_score = (instance.set3 or '').strip()
+            allowed_scores = {score for score, _label in Zapas.VYSLEDKY_SETU}
+            if legacy_score not in allowed_scores and legacy_score not in ('', '0:0'):
+                if not instance.tiebreak_set3:
+                    self.initial['set3'] = '0:0'
+                    self.initial['tiebreak_set3'] = legacy_score
+                else:
+                    self.fields['set3'].choices = list(self.fields['set3'].choices) + [
+                        (legacy_score, legacy_score)
+                    ]
 
         # 2. LOGIKA OPRÁVNĚNÍ:
         # Pokud uživatel není superuser, pole zakážeme (bude jen pro čtení) nebo schováme

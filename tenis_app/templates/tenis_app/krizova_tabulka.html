@@ -114,7 +114,7 @@
             <div class="hist-player" style="text-align: right;">{{ zapas.hrac_domaci.jmeno }}</div>
             <div style="text-align: center;">
                 <div class="score-badge">{{ zapas.sety_domaci }} : {{ zapas.sety_hoste }}</div>
-                <div class="sets-detail">({{ zapas.set1 }} | {{ zapas.set2 }}{% if zapas.set3 != '0:0' %} | {{ zapas.set3 }}{% endif %})</div>
+                <div class="sets-detail">({{ zapas.set1 }} | {{ zapas.set2 }}{% if zapas.set3_zobrazeni and zapas.set3_zobrazeni != '0:0' %} | {{ zapas.set3_zobrazeni }}{% endif %})</div>
             </div>
             <div class="hist-player">{{ zapas.hrac_hoste.jmeno }}</div>
 			<div style="display: flex; gap: 10px;">

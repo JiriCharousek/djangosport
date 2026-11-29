@@ -169,7 +169,7 @@
                                 ">
                                     ({{ zapas.set1 }}{% if zapas.tiebreak_set1 %}<sup>({{ zapas.tiebreak_set1 }})</sup>{% endif %} |
                                     {{ zapas.set2 }}{% if zapas.tiebreak_set2 %}<sup>({{ zapas.tiebreak_set2 }})</sup>{% endif %}
-                                    {% if zapas.set3 and zapas.set3 != '0:0' %} | {{ zapas.set3 }}{% if zapas.tiebreak_set3 %}<sup>({{ zapas.tiebreak_set3 }})</sup>{% endif %}{% endif %})
+                                    {% if zapas.set3_zobrazeni and zapas.set3_zobrazeni != '0:0' %} | {{ zapas.set3_zobrazeni }}{% if zapas.tiebreak_set3 and zapas.set3 != '0:0' %}<sup>({{ zapas.tiebreak_set3 }})</sup>{% endif %}{% endif %})
                                 </span>
                             </div>
 
