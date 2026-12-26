@@ -40,6 +40,34 @@
             margin-left: auto;
             margin-right: auto;
         }
+        .operation-start {
+            color: #166534;
+            font-weight: 600;
+            margin: 0 0 10px;
+        }
+        .home-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .operation-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ecfdf5;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            border-radius: 999px;
+            padding: 8px 18px;
+            margin: 0;
+            font-weight: 600;
+        }
+        .operation-counter strong {
+            font-size: 1.3rem;
+            font-variant-numeric: tabular-nums;
+        }
         .user-info {
             font-size: 1rem;
             color: #64748b;
@@ -128,6 +156,26 @@
         
         <div>
             <img src="{% static 'images/kaminka260512.png' %}" alt="Tenisový kurt Kamínka" class="hero-image">
+        </div>
+
+        {% if provoz_od %}
+        <p class="operation-start">aplikace Kamínka je v provozu od {{ provoz_od|date:'j. n. Y' }}</p>
+        {% endif %}
+        <div class="home-stats">
+            {% if provoz_od %}
+            <div class="operation-counter">
+                <span>Dní v provozu</span> <strong>{{ dni_v_provozu }}</strong>
+            </div>
+            {% endif %}
+            <div class="operation-counter">
+                <span>Zápasů</span> <strong>{{ pocet_zapasu }}</strong>
+            </div>
+            <div class="operation-counter">
+                <span>Hráčů</span> <strong>{{ pocet_hracu }}</strong>
+            </div>
+            <div class="operation-counter">
+                <span>Soutěží</span> <strong>{{ pocet_soutezi }}</strong>
+            </div>
         </div>
 
         <div class="user-info">

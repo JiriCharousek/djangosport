@@ -310,6 +310,18 @@ def vypocitej_tabulku_dat(soutez, request=None):
 # 2. HLAVNÍ UŽIVATELSKÉ POHLEDY (Views)
 # =================================================================
 
+def provoz_ligy():
+    """Počet kalendářních dní od data nejstaršího evidovaného zápasu."""
+    start = (
+        Zapas.objects.exclude(datum__isnull=True)
+        .order_by('datum')
+        .values_list('datum', flat=True)
+        .first()
+    )
+    days = max((timezone.localdate() - start).days + 1, 0) if start else None
+    return start, days
+
+
 def tenis_index(request):
     """Hlavní strana s odpočtem a přehledem odehranosti lig."""
     konec_ligy = date(2026, 9, 19)
@@ -340,7 +352,21 @@ def tenis_index(request):
     celkem_odehrano = Zapas.objects.filter(soutez__in=souteze_k_zapoctu, odehrano=True).count()
     celkem_zbyva = Zapas.objects.filter(soutez__in=souteze_k_zapoctu, odehrano=False).count()
 
+    provoz_od, dni_v_provozu = provoz_ligy()
+    zapasy_od = date(2026, 5, 3)
+    pocet_zapasu = Zapas.objects.filter(datum__gte=zapasy_od, datum__lte=timezone.localdate()).count()
+    pocet_hracu = Hrac.objects.count()
+    pocet_soutezi = Soutez.objects.filter(
+        zapasy__datum__gte=zapasy_od,
+        zapasy__datum__lte=timezone.localdate(),
+    ).distinct().count()
     context = {
+        'provoz_od': provoz_od,
+        'dni_v_provozu': dni_v_provozu,
+        'zapasy_od': zapasy_od,
+        'pocet_zapasu': pocet_zapasu,
+        'pocet_hracu': pocet_hracu,
+        'pocet_soutezi': pocet_soutezi,
         'dni_do_konce': dni_do_konce,
         'celkem_odehrano': celkem_odehrano,
         'celkem_zbyva': celkem_zbyva,

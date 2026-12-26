@@ -7011,3 +7011,8 @@ INFO 2026-11-29 21:50:37,149 views Uživatel jchar si prohlíží soutìž: Zima 26/27
 INFO 2026-11-29 21:51:17,172 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - A
 INFO 2026-11-29 21:51:30,930 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - A
 INFO 2026-12-01 07:43:23,079 autoreload Watching for file changes with StatReloader
+INFO 2026-12-26 22:57:09,450 autoreload Watching for file changes with StatReloader
+INFO 2026-12-26 23:03:18,110 autoreload C:\Users\jchar\djangoSport\tenis_app\views.py changed, reloading.
+INFO 2026-12-26 23:03:20,772 autoreload Watching for file changes with StatReloader
+INFO 2026-12-26 23:05:05,692 autoreload C:\Users\jchar\djangoSport\tenis_app\views.py changed, reloading.
+INFO 2026-12-26 23:05:08,128 autoreload Watching for file changes with StatReloader
