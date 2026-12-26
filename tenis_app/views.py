@@ -354,7 +354,7 @@ def tenis_index(request):
 
     provoz_od, dni_v_provozu = provoz_ligy()
     zapasy_od = date(2026, 5, 3)
-    pocet_zapasu = Zapas.objects.filter(datum__gte=zapasy_od, datum__lte=timezone.localdate()).count()
+    pocet_zapasu = Zapas.objects.filter(odehrano=True).count()
     pocet_hracu = Hrac.objects.count()
     pocet_soutezi = Soutez.objects.filter(
         zapasy__datum__gte=zapasy_od,
