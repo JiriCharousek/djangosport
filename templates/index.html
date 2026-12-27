@@ -185,12 +185,6 @@
                     {% csrf_token %}
                     <button type="submit" class="logout-btn">Odhlásit se</button>
                 </form>
-            {% else %}
-                <p>Nejste přihlášeni.</p>
-                <div class="auth-links">
-                    <a href="{% url 'tenis_app:login' %}">Přihlásit se</a> &nbsp;|&nbsp; 
-                    <a href="{% url 'password_reset' %}">Zapomněl jsem heslo</a>
-                </div>
             {% endif %}
         </div>
 
@@ -217,7 +211,7 @@
         </div> -->
         
         <nav>
-            <a href="{% url 'tenis_app:prehled_aktualnich_zapasu' %}" class="main-btn">Vstoupit do ligy jako host</a>
+            <a href="{% url 'tenis_app:prehled_aktualnich_zapasu' %}" class="main-btn">{% if user.is_authenticated %}Vstoupit do ligy{% else %}Vstoupit do ligy jako host{% endif %}</a>
             {% if not user.is_authenticated %}
             <p style="margin-top: 12px; font-size: 0.9rem;"><a href="{% url 'tenis_app:login' %}">Přihlášení pro hráče a editaci</a></p>
             {% endif %}
