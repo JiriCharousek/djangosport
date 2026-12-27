@@ -73,7 +73,7 @@
                             
                             <div style="display: flex; flex-direction: column; width: 65px; min-width: 65px; flex-shrink: 0;">
                                 {% if zapas.datum %}
-                                    <span style="font-size: 0.75rem; color: #d97706; font-weight: 700;">{{ zapas.datum|date:"d.m.Y" }}</span>
+                                    <span style="font-size: 0.75rem; color: #d97706; font-weight: 700;">{{ zapas.datum|date:"d.m.Y" }}{% if zapas.cas_odehrani %} {{ zapas.cas_odehrani|time:"G:i" }}{% endif %}</span>
                                 {% endif %}
                             </div>
 
@@ -132,7 +132,7 @@
                             
                             <div style="display: flex; align-items: center; min-width: 100px; gap: 10px; flex-shrink: 0;">
                                 <div style="display: flex; flex-direction: column;">
-                                    <small class="text-muted" style="font-weight: bold; font-size: 0.75rem;">{{ zapas.datum|date:"d.m.Y" }}</small>
+                                    <small class="text-muted" style="font-weight: bold; font-size: 0.75rem;">{{ zapas.datum|date:"d.m.Y" }}{% if zapas.cas_odehrani %} {{ zapas.cas_odehrani|time:"G:i" }}{% endif %}</small>
                                 </div>
                             </div>
 

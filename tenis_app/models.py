@@ -119,6 +119,7 @@ class Zapas(models.Model):
     
     # ÚPRAVA: datum je nyní volitelné (null=True), aby plánované zápasy mohly být prázdné
     datum = models.DateField(null=True, blank=True, verbose_name="Datum zápasu")
+    cas_odehrani = models.TimeField(null=True, blank=True, verbose_name="Čas odehrání")
     vytvoreno_kdy = models.DateTimeField(auto_now_add=True)
     
     upraveno_kdy = models.DateTimeField(auto_now=True) 

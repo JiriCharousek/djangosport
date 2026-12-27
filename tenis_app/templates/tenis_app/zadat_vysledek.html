@@ -116,8 +116,16 @@
             <div class="form-group">
                 <label>Datum</label>
                 {{ form.datum }}
+                {{ form.datum.errors }}
             </div>
             
+            <div class="form-group">
+                <label>Čas odehrání</label>
+                {{ form.cas_odehrani }}
+                {{ form.cas_odehrani.errors }}
+                {{ form.cas_odehrani.errors }}
+            </div>
+
             <div class="form-group full-width" {% if form.mice_bere_domaci.is_hidden %}style="display:none;"{% endif %}>
                 <label>📦 Míče bere domácí</label>
                 {{ form.mice_bere_domaci }}
@@ -130,6 +138,7 @@
             </div>
         </div>
         <button type="submit" class="btn-submit">Uložit výsledek</button>
+        {% include 'tenis_app/_datum_cas_vyzva.html' %}
     </form>
 </div>
 {% endblock %}

@@ -22,7 +22,7 @@ class ZapasForm(forms.ModelForm):
     class Meta:
         model = Zapas
         fields = [
-            'datum', 
+            'datum', 'cas_odehrani',
             'hrac_domaci', 
             'hrac_hoste', 
             'set1', 'tiebreak_set1', 
@@ -33,6 +33,7 @@ class ZapasForm(forms.ModelForm):
         ]
         widgets = {
             'datum': forms.DateInput(attrs={'type': 'date'}),
+            'cas_odehrani': forms.TimeInput(format='%H:%M', attrs={'type': 'time'}),
             'poznamka': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Zde můžete zapsat poznámku k zápasu...'}),
         }
 
@@ -40,6 +41,9 @@ class ZapasForm(forms.ModelForm):
         # 1. Vytáhneme si uživatele z parametrů (předáme ho z view)
         user = kwargs.pop('user', None) 
         super().__init__(*args, **kwargs)
+        for field in ('datum', 'cas_odehrani'):
+            self.fields[field].required = True
+            self.fields[field].error_messages['required'] = "Doplňte datum a čas zápasu."
 
         # Třetí běžný set se vybírá stejně jako první dva.
         self.fields['set3'] = forms.ChoiceField(

@@ -109,7 +109,7 @@
     {% for zapas in historie %}
         <div class="history-card">
             <div style="position: absolute; top: 5px; right: 15px; font-size: 0.75rem; color: #999; font-style: italic;">
-                {% if zapas.datum %}{{ zapas.datum|date:"d. m. Y" }}{% else %}datum neuvedeno{% endif %}
+                {% if zapas.datum %}{{ zapas.datum|date:"d. m. Y" }}{% if zapas.cas_odehrani %} {{ zapas.cas_odehrani|time:"G:i" }}{% endif %}{% else %}datum neuvedeno{% endif %}
             </div>
             <div class="hist-player" style="text-align: right;">{{ zapas.hrac_domaci.jmeno }}</div>
             <div style="text-align: center;">

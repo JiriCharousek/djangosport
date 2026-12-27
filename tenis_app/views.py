@@ -522,8 +522,6 @@ def zadat_vysledek(request):
             zapas.soutez = soutez_obj
             zapas.odehrano = True
             
-            if not zapas.datum: 
-                zapas.datum = timezone.now().date()
             
             zapas.sety_domaci = 0
             zapas.sety_hoste = 0
@@ -558,8 +556,8 @@ def prehled_vsech_zapasu(request):
         vybrany_hrac = get_object_or_404(Hrac, id=hrac_id)
         vsechny = vsechny.filter(Q(hrac_domaci=vybrany_hrac) | Q(hrac_hoste=vybrany_hrac))
 
-    planovane = Zapas.objects.filter(odehrano=False).order_by(F('datum').desc(nulls_last=True))
-    historie = vsechny.filter(odehrano=True).order_by('-datum')
+    planovane = Zapas.objects.filter(odehrano=False).order_by(F('datum').desc(nulls_last=True), F('cas_odehrani').desc(nulls_last=True), '-pk')
+    historie = vsechny.filter(odehrano=True).order_by(F('datum').desc(nulls_last=True), F('cas_odehrani').desc(nulls_last=True), '-pk')
 
     zapas_stats = Zapas.objects.filter(
         odehrano=True,
@@ -668,6 +666,7 @@ def editovat_vysledek(request, pk):
             navratova_url = reverse('tenis_app:detail_souteze', args=[zapas.soutez.slug])
 
         puvodni_datum = zapas.datum
+        puvodni_cas = zapas.cas_odehrani
         stary_sety_d = zapas.sety_domaci
         stary_sety_h = zapas.sety_hoste
         stary_s1 = zapas.set1 or ''
@@ -686,11 +685,10 @@ def editovat_vysledek(request, pk):
             
             if je_odehrano:
                 zapas_obj.odehrano = True
-                if not zapas_obj.datum:
-                    zapas_obj.datum = timezone.localdate()
             else:
                 zapas_obj.odehrano = False
                 zapas_obj.datum = None  # Pokud není odehráno, datum resetujeme
+                zapas_obj.cas_odehrani = None
                 
             # Uložíme zápas do databáze (včetně nového data)
             zapas_obj.save()
@@ -706,6 +704,8 @@ def editovat_vysledek(request, pk):
 
                 novy_text = formatuj_skore(zapas_obj.sety_domaci, zapas_obj.sety_hoste, zapas_obj.set1 or '', zapas_obj.set2 or '', zapas_obj.set3 or '')
                 nove_datum_str = zapas_obj.datum.strftime('%d.%m.%Y') if zapas_obj.datum else 'neurčeno'
+                if zapas_obj.cas_odehrani:
+                    nove_datum_str += zapas_obj.cas_odehrani.strftime(' %H:%M')
 
                 # Původní text starých setů
                 stary_s1_str = str(stary_s1).strip() if stary_s1 else ''
@@ -726,6 +726,8 @@ def editovat_vysledek(request, pk):
                 if stary_byl_vyplnen:
                     stary_text = formatuj_skore(stary_sety_d, stary_sety_h, stary_s1, stary_s2, stary_s3)
                     puvodni_datum_str = puvodni_datum.strftime('%d.%m.%Y') if puvodni_datum else 'neurčeno'
+                    if puvodni_cas:
+                        puvodni_datum_str += puvodni_cas.strftime(' %H:%M')
                     
                     zmena_textu = (stary_text != novy_text)
                     zmena_data = (puvodni_datum_str != nove_datum_str)
@@ -993,8 +995,8 @@ def prehled_aktualnich_zapasu(request):
         vybrany_hrac = get_object_or_404(Hrac, id=hrac_id)
         vsechny = vsechny.filter(Q(hrac_domaci=vybrany_hrac) | Q(hrac_hoste=vybrany_hrac))
 
-    planovane = Zapas.objects.filter(datum__gte=datum_limit, odehrano=False).order_by(F('datum').desc(nulls_last=True))
-    historie = vsechny.filter(odehrano=True).order_by('-datum')
+    planovane = Zapas.objects.filter(datum__gte=datum_limit, odehrano=False).order_by(F('datum').desc(nulls_last=True), F('cas_odehrani').desc(nulls_last=True), '-pk')
+    historie = vsechny.filter(odehrano=True).order_by(F('datum').desc(nulls_last=True), F('cas_odehrani').desc(nulls_last=True), '-pk')
 
     # TADY JE KLÍČOVÁ ÚPRAVA: Zápasy pro statistiky omezené od 15.10.2026
     zapas_stats = Zapas.objects.filter(

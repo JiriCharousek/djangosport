@@ -133,6 +133,12 @@
             {{ form.datum.errors }}
         </div>
 
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label>Čas odehrání</label>
+            {{ form.cas_odehrani }}
+            {{ form.cas_odehrani.errors }}
+        </div>
+
         <div class="match-header">
             <div class="form-group">
                 <label>🏠 Domácí</label>
@@ -208,6 +214,7 @@
         </div>
 
         <button type="submit" class="btn-submit">Uložit výsledek</button>
+        {% include 'tenis_app/_datum_cas_vyzva.html' %}
     </form>
     
     <a href="{% url 'tenis_app:detail_souteze' zapas.soutez.slug %}" style="display: block; text-align: center; padding: 15px 10px; color: #95a5a6; text-decoration: none; font-size: 0.9rem;">Zrušit</a>

@@ -28,7 +28,7 @@ class HracAdmin(admin.ModelAdmin):
  # 4. Registrace Zápasu
 @admin.register(Zapas)
 class ZapasAdmin(admin.ModelAdmin):
-    list_display = ('datum', 'soutez', 'hrac_domaci', 'hrac_hoste', 'skore_zobrazeni', 'odehrano')
+    list_display = ('datum', 'cas_odehrani', 'soutez', 'hrac_domaci', 'hrac_hoste', 'skore_zobrazeni', 'odehrano')
     list_filter = ('datum', 'soutez', 'hrac_domaci', 'hrac_hoste',  'odehrano')
     search_fields = ('hrac_domaci__jmeno', 'hrac_hoste__jmeno')
     list_editable = ('odehrano',)
@@ -43,7 +43,7 @@ class ZapasAdmin(admin.ModelAdmin):
     @admin.action(description="📅 Smazat datum u vybraných zápasů")
     def hromadne_smazat_datum(self, request, queryset):
         # Hromadná aktualizace v databázi
-        pocet = queryset.update(datum=None)
+        pocet = queryset.update(datum=None, cas_odehrani=None)
         
 # admin.py
 from django.contrib import admin

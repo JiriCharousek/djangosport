@@ -7016,3 +7016,12 @@ INFO 2026-12-26 23:03:18,110 autoreload C:\Users\jchar\djangoSport\tenis_app\vie
 INFO 2026-12-26 23:03:20,772 autoreload Watching for file changes with StatReloader
 INFO 2026-12-26 23:05:05,692 autoreload C:\Users\jchar\djangoSport\tenis_app\views.py changed, reloading.
 INFO 2026-12-26 23:05:08,128 autoreload Watching for file changes with StatReloader
+INFO 2026-12-27 11:48:28,622 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-27 11:48:46,373 base Session data corrupted
+WARNING 2026-12-27 11:48:47,697 log Not Found: /favicon.ico
+WARNING 2026-12-27 11:48:55,526 base Session data corrupted
+INFO 2026-12-27 11:52:25,289 autoreload C:\Users\jchar\djangoSport\tenis_app\forms.py changed, reloading.
+INFO 2026-12-27 11:52:27,717 autoreload Watching for file changes with StatReloader
+INFO 2026-12-27 11:52:46,221 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - C
+INFO 2026-12-27 11:53:30,814 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - C
+INFO 2026-12-27 11:53:55,405 views Uživatel jchar si prohlíží soutìž: Zima 26/27 - C

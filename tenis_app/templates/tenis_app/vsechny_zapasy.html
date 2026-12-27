@@ -87,7 +87,7 @@
                     </div>
                     
                     <div style="display: flex; flex-direction: column;">
-                        <small class="text-muted" style="font-weight: bold; font-size: 0.75rem;">{{ zapas.datum|date:"d.m.Y" }}</small>
+                        <small class="text-muted" style="font-weight: bold; font-size: 0.75rem;">{{ zapas.datum|date:"d.m.Y" }}{% if zapas.cas_odehrani %} {{ zapas.cas_odehrani|time:"G:i" }}{% endif %}</small>
                         <span style="font-size: 0.75rem; color: #27ae60; font-weight: bold; text-transform: uppercase;">
                              {{ zapas.soutez.nazev }}
                         </span>
