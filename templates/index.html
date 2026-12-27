@@ -155,7 +155,7 @@
         <h1>Vítejte v tenisové lize Kamínka!</h1>
         
         <div>
-            <img src="{% static 'images/kaminka260512.png' %}" alt="Tenisový kurt Kamínka" class="hero-image">
+            <img src="{% static 'images/kaminka260512.webp' %}" alt="Tenisový kurt Kamínka" class="hero-image">
         </div>
 
         {% if provoz_od %}
@@ -187,10 +187,10 @@
                 </form>
             {% else %}
                 <p>Nejste přihlášeni.</p>
-                <!-- <div class="auth-links">
+                <div class="auth-links">
                     <a href="{% url 'tenis_app:login' %}">Přihlásit se</a> &nbsp;|&nbsp; 
                     <a href="{% url 'password_reset' %}">Zapomněl jsem heslo</a>
-                </div> -->
+                </div>
             {% endif %}
         </div>
 
