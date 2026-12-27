@@ -198,34 +198,34 @@
 									<div class="cell-double">
 										{# PRVNÍ ZÁPAS #}
 										{% if bunka.z1 and bunka.z1.odehrano %}
-											<a href="{% url 'tenis_app:editovat_vysledek' bunka.z1.id %}" class="z-box res-link" title="Upravit zápas 1">
+											{% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z1.id %}" class="z-box res-link" title="Upravit zápas 1">{% else %}<span class="z-box">{% endif %}
 												{% if bunka.z1.hrac_domaci == radek.hrac %}
 													{{ bunka.z1.sety_domaci }}:{{ bunka.z1.sety_hoste }}
 												{% else %}
 													{{ bunka.z1.sety_hoste }}:{{ bunka.z1.sety_domaci }}
 												{% endif %}
-											</a>
+											{% if user.is_authenticated %}</a>{% else %}</span>{% endif %}
 										{% elif bunka.z1 %}
-											<a href="{% url 'tenis_app:editovat_vysledek' bunka.z1.id %}" class="z-box empty-link" title="Zadat výsledek 1">🎾</a>
+											{% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z1.id %}" class="z-box empty-link" title="Zadat výsledek 1">🎾</a>{% else %}<span class="z-box">🎾</span>{% endif %}
 										{% else %}
-											<a href="{{ bunka.url1 }}" class="z-box empty-link" title="Zadat zápas 1">🎾</a>
+											{% if user.is_authenticated %}<a href="{{ bunka.url1 }}" class="z-box empty-link" title="Zadat zápas 1">🎾</a>{% else %}<span class="z-box">🎾</span>{% endif %}
 										{% endif %}
 
 										<div class="v-divider"></div>
 
 										{# DRUHÝ ZÁPAS #}
 										{% if bunka.z2 and bunka.z2.odehrano %}
-											<a href="{% url 'tenis_app:editovat_vysledek' bunka.z2.id %}" class="z-box res-link" title="Upravit zápas 2">
+											{% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z2.id %}" class="z-box res-link" title="Upravit zápas 2">{% else %}<span class="z-box">{% endif %}
 												{% if bunka.z2.hrac_domaci == radek.hrac %}
 													{{ bunka.z2.sety_domaci }}:{{ bunka.z2.sety_hoste }}
 												{% else %}
 													{{ bunka.z2.sety_hoste }}:{{ bunka.z2.sety_domaci }}
 												{% endif %}
-											</a>
+											{% if user.is_authenticated %}</a>{% else %}</span>{% endif %}
 										{% elif bunka.z2 %}
-											<a href="{% url 'tenis_app:editovat_vysledek' bunka.z2.id %}" class="z-box empty-link" title="Zadat výsledek 2">🎾</a>
+											{% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z2.id %}" class="z-box empty-link" title="Zadat výsledek 2">🎾</a>{% else %}<span class="z-box">🎾</span>{% endif %}
 										{% else %}
-											<a href="{{ bunka.url2 }}" class="z-box empty-link" title="Zadat zápas 2">🎾</a>
+											{% if user.is_authenticated %}<a href="{{ bunka.url2 }}" class="z-box empty-link" title="Zadat zápas 2">🎾</a>{% else %}<span class="z-box">🎾</span>{% endif %}
 										{% endif %}
 									</div>
 								{% else %}

@@ -374,7 +374,6 @@ def provozni_statistiky(request):
     return render(request, 'tenis_app/provozni_statistiky.html', get_traffic_stats(days=30))
 
 
-@login_required
 def detail_souteze(request, soutez_slug):
     soutez = get_object_or_404(Soutez, slug=soutez_slug)
     logger.info(f"Uživatel {request.user.username} si prohlíží soutěž: {soutez.nazev}")
@@ -545,7 +544,6 @@ def zadat_vysledek(request):
     return render(request, 'tenis_app/zadat_vysledek.html', {'form': form, 'soutez': soutez_obj})
 
 
-@login_required
 def prehled_vsech_zapasu(request):
     """Přehled zápasů a celkových statistik pro sezónu Léto 2026."""
     vsechny = Zapas.objects.all()
@@ -844,6 +842,7 @@ def smazat_hrace(request, pk):
     return redirect('tenis_app:hraci_prehled')
 
 
+@login_required
 def hraci_prehled(request):
     zimni_slugy = ['27_kaminka_zima_A', '27_kaminka_zima_B', '27_kaminka_zima_C', '27_kaminka_zima_D']
     
@@ -981,7 +980,6 @@ from django.shortcuts import render, get_object_or_404
 from collections import defaultdict
 from .models import Zapas, Hrac
 
-@login_required
 def prehled_aktualnich_zapasu(request):
     """Přehled zápasů a statistik pro zimu od 15.10.2026."""
     datum_limit = date(2026, 10, 11)
@@ -1086,6 +1084,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from .models import Hrac, Soutez
 
+@login_required
 def hraci_prehled(request):
     vsechny_souteze = Soutez.objects.all()
     vsechny_kluby = list(Hrac.objects.exclude(klub__isnull=True).exclude(klub='').values_list('klub', flat=True).distinct().order_by('klub'))
@@ -1205,6 +1204,7 @@ def moje_zapasy_view(request):
 from django.shortcuts import render
 from .models import NastenkaZprava
 
+@login_required
 def nastenka_view(request):
     zpravy = NastenkaZprava.objects.all()
     return render(request, 'tenis_app/nastenka.html', {'zpravy': zpravy})

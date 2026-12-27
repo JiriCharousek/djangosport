@@ -291,16 +291,12 @@
                             <td class="cell-empty" style="padding: 4px 2px;"></td>
                         {% elif bunka.typ == 'zapas' %}
                             <td class="cell-match" style="padding: 4px 2px; text-align: center;">
-                                {% if bunka.z %} 
-                                    <a href="{% url 'tenis_app:editovat_vysledek' bunka.z.id %}" class="score-link" title="Upravit výsledek" style="font-size: 0.8rem;">
-                                        {{ bunka.vysledek }}
-                                    </a>
+                                {% if bunka.z %}
+                                    {% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z.id %}" class="score-link" title="Upravit výsledek" style="font-size: 0.8rem;">{{ bunka.vysledek }}</a>{% else %}<span style="font-size: 0.8rem;">{{ bunka.vysledek }}</span>{% endif %}
                                 {% elif bunka.z_obj %}
-                                    <a href="{% url 'tenis_app:editovat_vysledek' bunka.z_obj.id %}" class="add-link" {% if bunka.z_obj.mice_bere == radek.hrac %}title="Bereš míče!"{% endif %}>
-                                        🎾
-                                    </a>
+                                    {% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z_obj.id %}" class="add-link">🎾</a>{% else %}<span>🎾</span>{% endif %}
                                 {% else %}
-                                    <a href="{{ bunka.url }}" class="add-link">🎾</a>
+                                    {% if user.is_authenticated %}<a href="{{ bunka.url }}" class="add-link">🎾</a>{% else %}<span>🎾</span>{% endif %}
                                 {% endif %}
                             </td>
                         {% endif %}

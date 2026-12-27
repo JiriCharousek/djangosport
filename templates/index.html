@@ -217,7 +217,10 @@
         </div> -->
         
         <nav>
-            <a href="{% url 'tenis_app:prehled_aktualnich_zapasu' %}" class="main-btn">Vstoupit do ligy</a>
+            <a href="{% url 'tenis_app:prehled_aktualnich_zapasu' %}" class="main-btn">Vstoupit do ligy jako host</a>
+            {% if not user.is_authenticated %}
+            <p style="margin-top: 12px; font-size: 0.9rem;"><a href="{% url 'tenis_app:login' %}">Přihlášení pro hráče a editaci</a></p>
+            {% endif %}
         </nav>
     </div>
 </body>
