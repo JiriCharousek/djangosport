@@ -88,8 +88,8 @@ class Soutez(models.Model):
 
 class Zapas(models.Model):
     VYSLEDKY_SETU = [
-        ('0:0', '---'), ('6:0', '6:0'), ('6:1', '6:1'), ('6:2', '6:2'), ('6:3', '6:3'), ('6:4', '6:4'), 
-        ('7:5', '7:5'), ('7:6', '7:6'), ('0:6', '0:6'), ('1:6', '1:6'), ('2:6', '2:6'), ('3:6', '3:6'), 
+        ('0:0', '---'), ('6:0', '6:0'), ('6:S', '6:S'), ('6:1', '6:1'), ('6:2', '6:2'), ('6:3', '6:3'), ('6:4', '6:4'), 
+        ('7:5', '7:5'), ('7:6', '7:6'), ('0:6', '0:6'), ('S:6', 'S:6'), ('1:6', '1:6'), ('2:6', '2:6'), ('3:6', '3:6'), 
         ('4:6', '4:6'), ('5:7', '5:7'), ('6:7', '6:7'),
     ]
 
@@ -128,8 +128,12 @@ class Zapas(models.Model):
         ordering = ['-datum', 'hrac_domaci']
 
 
-    def dej_body_ze_setu(self, set_vysledek):
+    @staticmethod
+    def dej_body_ze_setu(set_vysledek):
         if not set_vysledek or set_vysledek == '0:0': return 0, 0
+        set_vysledek = set_vysledek.replace(' ', '').upper()
+        if set_vysledek == '6:S': return 6, 0
+        if set_vysledek == 'S:6': return 0, 6
         try:
             # Ošetření případných mezer a rozdělení
             d, h = map(int, set_vysledek.replace(' ', '').split(':'))

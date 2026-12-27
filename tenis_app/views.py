@@ -32,14 +32,8 @@ logger = logging.getLogger(__name__)
 # =================================================================
 
 def secti_gemy(set_str):
-    """Pomocná funkce pro rozpad řetězce setu (např. '6:4') na gemy."""
-    if not set_str or ':' not in set_str or set_str == '0:0':
-        return 0, 0
-    try:
-        d, h = map(int, set_str.split(':'))
-        return d, h
-    except ValueError:
-        return 0, 0
+    """Převede skóre setu včetně skreče na počty gamů."""
+    return Zapas.dej_body_ze_setu(set_str)
 
 
 def sety_pro_zapocitani_gemu(zapas):
@@ -535,7 +529,7 @@ def zadat_vysledek(request):
             zapas.sety_hoste = 0
             for s in [zapas.set1, zapas.set2, zapas.set3]:
                 if s and ':' in s and s != '0:0':
-                    d, h = map(int, s.split(':'))
+                    d, h = zapas.dej_body_ze_setu(s)
                     if d > h: zapas.sety_domaci += 1
                     elif h > d: zapas.sety_hoste += 1
 
