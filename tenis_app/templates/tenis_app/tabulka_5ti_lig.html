@@ -226,6 +226,42 @@
         border-bottom: 1px solid #f1f5f9;
         vertical-align: middle;
     }
+
+    /* Lehké dotunění designu, struktura a barvy zůstávají */
+    .table-card {
+        border-radius: 14px;
+        box-shadow: 0 6px 22px rgba(31, 41, 55, 0.08);
+    }
+    .tennis-table th {
+        border-color: #3b4a5a;
+    }
+    .tennis-table thead th:first-child {
+        border-top-left-radius: 9px;
+    }
+    .tennis-table thead th:last-child {
+        border-top-right-radius: 9px;
+    }
+    .tennis-table td {
+        border-color: #edf0f3;
+    }
+    .tennis-table tbody tr:hover td {
+        background-color: #f7faf8;
+    }
+    .tennis-table tbody tr:hover td.player-col {
+        background-color: #f7faf8 !important;
+    }
+    .score-loss {
+        background: #e8edf2 !important;
+        color: #64748b !important;
+    }
+    .score-loss:hover {
+        background: #dbe4ec !important;
+        color: #475569 !important;
+    }
+    /* Body jako hlavní číslo, sloupec je třetí od konce */
+    .tennis-table tbody td:nth-last-child(3) {
+        font-size: 1.08rem;
+    }
 </style>
 
 <div class="table-card">
@@ -292,7 +328,7 @@
                         {% elif bunka.typ == 'zapas' %}
                             <td class="cell-match" style="padding: 4px 2px; text-align: center;">
                                 {% if bunka.z %}
-                                    {% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z.id %}" class="score-link" title="Upravit výsledek" style="font-size: 0.8rem;">{{ bunka.vysledek }}</a>{% else %}<span style="font-size: 0.8rem;">{{ bunka.vysledek }}</span>{% endif %}
+                                    {% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z.id %}" class="score-link{% if bunka.vysledek|slice:":1" < bunka.vysledek|slice:"-1:" %} score-loss{% endif %}" title="Upravit výsledek" style="font-size: 0.8rem;">{{ bunka.vysledek }}</a>{% else %}<span class="score-link{% if bunka.vysledek|slice:":1" < bunka.vysledek|slice:"-1:" %} score-loss{% endif %}" style="font-size: 0.8rem;">{{ bunka.vysledek }}</span>{% endif %}
                                 {% elif bunka.z_obj %}
                                     {% if user.is_authenticated %}<a href="{% url 'tenis_app:editovat_vysledek' bunka.z_obj.id %}" class="add-link">🎾</a>{% else %}<span>🎾</span>{% endif %}
                                 {% else %}
