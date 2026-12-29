@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Liga {{ pismeno }} | Dvoukolová tabulka{% endblock %}
 
@@ -160,8 +161,8 @@
         background-color: #f7faf8 !important;
     }
     .score-loss {
-        background: #d7dee6  !important;
-        color: #526173 !important;
+        background: #e8edf2 !important;
+        color: #64748b !important;
     }
     .score-loss:hover {
         background: #dbe4ec !important;
@@ -170,6 +171,14 @@
     /* Body jako hlavní číslo, sloupec je třetí od konce */
     .tennis-table tbody td:nth-last-child(3) {
         font-size: 1.08rem;
+    }
+
+    /* Logo ligy v polích úhlopříčky */
+    .cell-self, .diagonal-empty {
+        background-image: url("{% static 'images/logo-kaminka.webp' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 </style>
 
