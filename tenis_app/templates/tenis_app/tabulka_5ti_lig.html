@@ -277,6 +277,16 @@
     .tennis-table tbody tr:hover td:has(.diagonal-empty) {
         background-color: transparent;
     }
+
+    /* Výhra o něco světlejší, ať tabulka nepůsobí těžce */
+    .score-link:not(.score-loss),
+    .res-link:not(.score-loss) {
+        background: #3f5c76 !important;
+    }
+    .score-link:not(.score-loss):hover,
+    .res-link:not(.score-loss):hover {
+        background: var(--clay) !important;
+    }
 </style>
 
 <div class="table-card">
