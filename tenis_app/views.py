@@ -2,7 +2,7 @@ import logging
 import random
 import unicodedata
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
@@ -371,7 +371,17 @@ def tenis_index(request):
 
 @user_passes_test(lambda user: user.is_superuser)
 def provozni_statistiky(request):
-    return render(request, 'tenis_app/provozni_statistiky.html', get_traffic_stats(days=30))
+    selected_day = request.GET.get('den') or None
+    if selected_day:
+        try:
+            datetime.strptime(selected_day, '%Y-%m-%d')
+        except ValueError:
+            selected_day = None
+    return render(
+        request,
+        'tenis_app/provozni_statistiky.html',
+        get_traffic_stats(days=30, selected_day=selected_day),
+    )
 
 
 def detail_souteze(request, soutez_slug):
@@ -491,7 +501,7 @@ def detail_souteze(request, soutez_slug):
 
     context['statistiky_ligy'] = statistiky_ligy
 
-    record_competition_view(request.user, soutez)
+    record_competition_view(request, soutez)
     if soutez.typ == '2K':
         return render(request, 'tenis_app/dvoukolova_tabulka.html', context)
     return render(request, 'tenis_app/tabulka_5ti_lig.html', context)

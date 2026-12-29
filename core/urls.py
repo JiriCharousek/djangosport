@@ -4,9 +4,16 @@ from django.conf import settings
 from django.urls import path, include
 from django.views.generic.base import RedirectView
 from tenis_app import views as tenis_views
+from .views import robots_txt
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('robots.txt', robots_txt, name='robots_txt'),
+    path(
+        'favicon.ico',
+        RedirectView.as_view(url='/static/images/logom.png', permanent=False),
+        name='favicon',
+    ),
 ]
 
 if settings.DEBUG:

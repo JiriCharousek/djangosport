@@ -87,3 +87,73 @@ class VerejnyPristupTest(TestCase):
                 self.assertEqual(response.status_code, 302)
                 self.assertIn('login', response.url)
                 self.assertIn('next=', response.url)
+
+
+class OchranaProtiBotumTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.soutez = Soutez.objects.create(slug='bot_liga', nazev='Bot liga', typ='1K')
+
+    def test_robots_txt_zakazuje_historii_a_detaily(self):
+        response = self.client.get('/robots.txt')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Disallow: /kaminka/historie/')
+        self.assertContains(response, 'Disallow: /kaminka/detail/')
+        self.assertContains(response, 'User-agent: GPTBot')
+
+    def test_znamy_scraper_dostane_403(self):
+        response = self.client.get(
+            reverse('tenis_app:detail_souteze', kwargs={'soutez_slug': 'bot_liga'}),
+            HTTP_USER_AGENT='Mozilla/5.0 (compatible; GPTBot/1.2)',
+        )
+        self.assertEqual(response.status_code, 403)
+
+    def test_googlebot_neni_blokovany_middlewarem(self):
+        response = self.client.get(
+            reverse('tenis_app:detail_souteze', kwargs={'soutez_slug': 'bot_liga'}),
+            HTTP_USER_AGENT='Mozilla/5.0 (compatible; Googlebot/2.1)',
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['X-Robots-Tag'], 'noindex, nofollow')
+        self.assertIn('max-age=300', response['Cache-Control'])
+
+    def test_favicon_nepada_do_404(self):
+        response = self.client.get('/favicon.ico')
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/static/images/logom.png')
+
+
+class StatistikaHostuTest(TestCase):
+    def test_host_se_zapise_s_ip_a_bot_priznakem(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from django.test import RequestFactory
+
+        from . import traffic_stats
+
+        soutez = Soutez.objects.create(slug='ip_liga', nazev='IP liga', typ='1K')
+        request = RequestFactory().get(
+            '/detail/ip_liga/',
+            HTTP_X_FORWARDED_FOR='203.0.113.7, 10.0.0.1',
+            HTTP_USER_AGENT='Mozilla/5.0 (compatible; Googlebot/2.1)',
+        )
+        from django.contrib.auth.models import AnonymousUser
+        request.user = AnonymousUser()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(traffic_stats, 'STATS_DIR', Path(tmp)):
+                traffic_stats.record_competition_view(request, soutez)
+                stats = traffic_stats.get_traffic_stats(days=30)
+                files = list(Path(tmp).glob('views-*.jsonl'))
+                event = json.loads(files[0].read_text(encoding='utf-8').strip())
+
+        self.assertEqual(event['ip'], '203.0.113.7')
+        self.assertTrue(event['is_bot'])
+        self.assertEqual(stats['anonymous_ips'], 1)
+        self.assertEqual(stats['anonymous_bot_views'], 1)
+        self.assertEqual(stats['anonymous_ip_rows'][0]['ip'], '203.0.113.7')
+        self.assertEqual(stats['recent_rows'][0]['who'], '203.0.113.7')
+        self.assertEqual(stats['recent_rows'][0]['competition'], 'IP liga')
