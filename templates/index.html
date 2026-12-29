@@ -148,6 +148,30 @@
             background-color: #1d4ed8;
             transform: translateY(-1px);
         }
+        .author-credit {
+            margin-top: 34px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+        .author-credit strong {
+            color: #0f172a;
+        }
+        .author-credit .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #27ae60;
+            margin-right: 8px;
+            vertical-align: 1px;
+        }
+        .author-credit .since {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
     </style>
 </head>
 <body>
@@ -158,9 +182,6 @@
             <img src="{% static 'images/kaminka260512.webp' %}" alt="Tenisový kurt Kamínka" class="hero-image">
         </div>
 
-        {% if provoz_od %}
-        <p class="operation-start">aplikace v provozu od {{ provoz_od|date:'j. n. Y' }}</p>
-        {% endif %}
         <div class="home-stats">
             {% if provoz_od %}
             <div class="operation-counter">
@@ -216,6 +237,11 @@
             <p style="margin-top: 12px; font-size: 0.9rem;"><a href="{% url 'tenis_app:login' %}">Přihlášení pro hráče a editaci</a></p>
             {% endif %}
         </nav>
+
+        <footer class="author-credit">
+            <div></span>pro <strong>Pepu Agustu </strong> navrhl a naprogramoval <strong>Jiří Charousek</strong></div>
+            {% if provoz_od %}<div class="since">aplikace v provozu od {{ provoz_od|date:'j. n. Y' }}</div>{% endif %}
+        </footer>
     </div>
 </body>
 </html>
