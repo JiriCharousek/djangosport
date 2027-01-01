@@ -157,3 +157,61 @@ class StatistikaHostuTest(TestCase):
         self.assertEqual(stats['anonymous_ip_rows'][0]['ip'], '203.0.113.7')
         self.assertEqual(stats['recent_rows'][0]['who'], '203.0.113.7')
         self.assertEqual(stats['recent_rows'][0]['competition'], 'IP liga')
+
+
+class PoskytovatelHostuTest(TestCase):
+    def test_datacentrum_se_pozna_lokalne(self):
+        from . import traffic_stats
+
+        info = traffic_stats.get_ip_info(['34.185.72.207', '57.141.20.81'])
+        self.assertEqual(info['34.185.72.207']['provider'], 'Google Cloud')
+        self.assertTrue(info['34.185.72.207']['datacenter'])
+        self.assertEqual(info['57.141.20.81']['provider'], 'Meta')
+
+    def test_poskytovatel_a_zeme_z_cache(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from . import traffic_stats
+
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, 'ip-info.json').write_text(json.dumps({
+                '109.81.86.140': {
+                    'provider': 'T-Mobile Czech Republic',
+                    'country': 'CZ',
+                    'datacenter': False,
+                }
+            }), encoding='utf-8')
+            with patch.object(traffic_stats, 'STATS_DIR', Path(tmp)):
+                info = traffic_stats.get_ip_info(['109.81.86.140'])
+        self.assertEqual(info['109.81.86.140']['country'], 'CZ')
+        self.assertFalse(info['109.81.86.140']['datacenter'])
+
+
+class BlokaceGoogleDatacentraTest(TestCase):
+    def test_google_cloud_host_dostane_403(self):
+        Soutez.objects.create(slug='google_liga', nazev='Google liga', typ='1K')
+        response = self.client.get(
+            '/detail/google_liga/',
+            HTTP_X_FORWARDED_FOR='34.185.72.207',
+            HTTP_USER_AGENT='Mozilla/5.0',
+        )
+        self.assertEqual(response.status_code, 403)
+
+    def test_bezny_host_a_login_zustavaji_pristupne(self):
+        Soutez.objects.create(slug='host_liga', nazev='Host liga', typ='1K')
+        response = self.client.get(
+            '/detail/host_liga/',
+            HTTP_X_FORWARDED_FOR='109.81.86.140',
+            HTTP_USER_AGENT='Mozilla/5.0',
+        )
+        self.assertEqual(response.status_code, 200)
+        # Přihlašovací stránka není blokovaná ani z Google adresy.
+        response = self.client.get(
+            '/kaminka/login/',
+            HTTP_X_FORWARDED_FOR='34.185.72.207',
+            HTTP_USER_AGENT='Mozilla/5.0',
+        )
+        self.assertNotEqual(response.status_code, 403)

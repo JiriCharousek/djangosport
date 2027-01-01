@@ -1,3 +1,4 @@
+import ipaddress
 import threading
 import time
 from collections import defaultdict, deque
@@ -37,6 +38,14 @@ PUBLIC_PATH_MARKERS = (
     "/historie-nova/",
 )
 
+# Datacentrové rozsahy Google Cloudu. Odtud nechodí lidé z prohlížeče,
+# ale crawlery, které se tváří jako hosté. Googlebot (66.249.*) tu
+# schválně není, aby úvodní stránka zůstala dohledatelná ve vyhledávači.
+BLOCKED_GOOGLE_NETWORKS = tuple(
+    ipaddress.ip_network(network)
+    for network in ("34.0.0.0/8", "35.0.0.0/8", "136.70.0.0/16")
+)
+
 RATE_LIMIT_REQUESTS = 20
 RATE_LIMIT_WINDOW_SECONDS = 60
 
@@ -66,6 +75,15 @@ class BotAndRateLimitMiddleware:
                     content_type="text/plain; charset=utf-8",
                 )
 
+            # Datacentrové adresy Googlu na veřejné stránky nepouštíme.
+            # Přihlášení a robots.txt zůstávají přístupné.
+            if self._is_public_page(request.path) or request.path in ("/", "/kaminka/"):
+                if self._is_blocked_google_ip(self._client_ip(request)):
+                    return HttpResponseForbidden(
+                        "Automatizovaný přístup není povolen.",
+                        content_type="text/plain; charset=utf-8",
+                    )
+
             if request.method in ("GET", "HEAD") and self._is_public_page(request.path):
                 if not self._allow_request(self._client_ip(request)):
                     response = HttpResponse(
@@ -94,6 +112,14 @@ class BotAndRateLimitMiddleware:
     @staticmethod
     def _is_public_page(path):
         return any(marker in path for marker in PUBLIC_PATH_MARKERS)
+
+    @staticmethod
+    def _is_blocked_google_ip(client_ip):
+        try:
+            address = ipaddress.ip_address(client_ip)
+        except ValueError:
+            return False
+        return any(address in network for network in BLOCKED_GOOGLE_NETWORKS)
 
     @staticmethod
     def _client_ip(request):
