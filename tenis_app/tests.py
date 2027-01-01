@@ -215,3 +215,15 @@ class BlokaceGoogleDatacentraTest(TestCase):
             HTTP_USER_AGENT='Mozilla/5.0',
         )
         self.assertNotEqual(response.status_code, 403)
+
+
+class BlokaceTencentDatacentraTest(TestCase):
+    def test_tencent_host_dostane_403(self):
+        Soutez.objects.create(slug='tencent_liga', nazev='Tencent liga', typ='1K')
+        for ip in ('43.134.38.171', '161.120.171.57', '170.106.11.6'):
+            response = self.client.get(
+                '/detail/tencent_liga/',
+                HTTP_X_FORWARDED_FOR=ip,
+                HTTP_USER_AGENT='Mozilla/5.0',
+            )
+            self.assertEqual(response.status_code, 403, ip)

@@ -63,10 +63,10 @@
             <h2>Hosté podle IP</h2>
             {% if anonymous_ip_rows %}
             <table style="width: 100%; border-collapse: collapse;">
-                <thead><tr><th style="text-align: left;">IP adresa</th><th style="text-align: right;">Otevření</th></tr></thead>
+                <thead><tr><th style="text-align: left;">IP adresa</th><th style="text-align: left;">Poskytovatel</th><th style="text-align: left;">Země</th><th style="text-align: right;">Otevření</th></tr></thead>
                 <tbody>
                 {% for row in anonymous_ip_rows %}
-                    <tr><td style="padding: 7px 0; font-family: monospace;">{{ row.ip }}</td><td style="text-align: right;">{{ row.views }}</td></tr>
+                    <tr><td style="padding: 7px 8px 7px 0; font-family: monospace;">{{ row.ip }}</td><td style="padding: 7px 8px 7px 0;">{{ row.provider }}{% if row.datacenter %} <span style="color: #b45309; font-size: 0.8em;">datacentrum</span>{% endif %}</td><td style="padding: 7px 8px 7px 0;">{{ row.country }}</td><td style="text-align: right;">{{ row.views }}</td></tr>
                 {% endfor %}
                 </tbody>
             </table>
@@ -98,6 +98,8 @@
                 <th style="text-align: left;">Čas</th>
                 <th style="text-align: left;">Kdo</th>
                 <th style="text-align: left;">Soutěž</th>
+                <th style="text-align: left;">Poskytovatel</th>
+                <th style="text-align: left;">Země</th>
                 <th style="text-align: left;">Typ</th>
             </tr></thead>
             <tbody>
@@ -106,6 +108,8 @@
                     <td style="padding: 7px 8px 7px 0; white-space: nowrap;">{{ row.viewed_at|date:"d.m.Y H:i:s" }}</td>
                     <td style="padding: 7px 8px 7px 0;{% if row.is_anonymous %} font-family: monospace;{% endif %}">{{ row.who }}</td>
                     <td style="padding: 7px 8px 7px 0;">{{ row.competition }}</td>
+                    <td style="padding: 7px 8px 7px 0;">{{ row.provider }}{% if row.datacenter %} <span style="color: #b45309; font-size: 0.8em;">datacentrum</span>{% endif %}</td>
+                    <td style="padding: 7px 8px 7px 0;">{{ row.country }}</td>
                     <td style="padding: 7px 0;">{% if row.is_bot %}bot{% elif row.is_anonymous %}host{% else %}hráč{% endif %}</td>
                 </tr>
             {% endfor %}

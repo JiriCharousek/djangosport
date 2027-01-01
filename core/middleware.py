@@ -46,6 +46,21 @@ BLOCKED_GOOGLE_NETWORKS = tuple(
     for network in ("34.0.0.0/8", "35.0.0.0/8", "136.70.0.0/16")
 )
 
+# Datacentrové rozsahy Tencent Cloudu, ověřené podle adres, které
+# 1. ledna 2027 večer pomalu procházely soutěže jako hosté.
+BLOCKED_TENCENT_NETWORKS = tuple(
+    ipaddress.ip_network(network)
+    for network in (
+        "43.128.0.0/10",
+        "49.51.0.0/16",
+        "142.86.0.0/16",
+        "161.120.0.0/16",
+        "170.106.0.0/16",
+    )
+)
+
+BLOCKED_DATACENTER_NETWORKS = BLOCKED_GOOGLE_NETWORKS + BLOCKED_TENCENT_NETWORKS
+
 RATE_LIMIT_REQUESTS = 20
 RATE_LIMIT_WINDOW_SECONDS = 60
 
@@ -75,7 +90,7 @@ class BotAndRateLimitMiddleware:
                     content_type="text/plain; charset=utf-8",
                 )
 
-            # Datacentrové adresy Googlu na veřejné stránky nepouštíme.
+            # Datacentrové adresy Googlu a Tencentu na veřejné stránky nepouštíme.
             # Přihlášení a robots.txt zůstávají přístupné.
             if self._is_public_page(request.path) or request.path in ("/", "/kaminka/"):
                 if self._is_blocked_google_ip(self._client_ip(request)):
@@ -119,7 +134,7 @@ class BotAndRateLimitMiddleware:
             address = ipaddress.ip_address(client_ip)
         except ValueError:
             return False
-        return any(address in network for network in BLOCKED_GOOGLE_NETWORKS)
+        return any(address in network for network in BLOCKED_DATACENTER_NETWORKS)
 
     @staticmethod
     def _client_ip(request):

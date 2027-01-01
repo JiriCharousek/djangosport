@@ -1,6 +1,9 @@
+import ipaddress
 import json
 import logging
 import os
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from datetime import datetime, timedelta
 
@@ -17,6 +20,113 @@ BOT_MARKERS = (
     "curl/", "wget/", "gptbot", "claudebot", "ccbot", "bytespider",
     "ahrefs", "semrush", "mj12", "dotbot", "petalbot", "amazonbot",
 )
+
+
+# Známé datacentrové rozsahy poznáme bez dotazu ven. Člověk z prohlížeče
+# odtud nechodí, takže je to spolehlivý příznak crawlera.
+KNOWN_NETWORKS = (
+    ("34.0.0.0/8", "Google Cloud", ""),
+    ("35.0.0.0/8", "Google Cloud", ""),
+    ("136.70.0.0/16", "Google", ""),
+    ("57.141.0.0/16", "Meta", ""),
+    ("69.63.176.0/20", "Meta", ""),
+    ("31.13.0.0/16", "Meta", ""),
+    ("157.240.0.0/16", "Meta", ""),
+    ("40.0.0.0/8", "Microsoft Azure", ""),
+    ("52.0.0.0/8", "Amazon AWS", ""),
+    ("54.0.0.0/8", "Amazon AWS", ""),
+    ("43.128.0.0/10", "Tencent Cloud", ""),
+    ("49.51.0.0/16", "Tencent Cloud", ""),
+    ("142.86.0.0/16", "Tencent Cloud", ""),
+    ("161.120.0.0/16", "Tencent Cloud", ""),
+    ("170.106.0.0/16", "Tencent Cloud", ""),
+    ("104.16.0.0/12", "Cloudflare", ""),
+    ("172.64.0.0/13", "Cloudflare", ""),
+)
+MAX_IP_LOOKUPS = 40
+
+
+def _known_network(ip):
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return None
+    for network, provider, country in KNOWN_NETWORKS:
+        if address in ipaddress.ip_network(network):
+            return {"provider": provider, "country": country, "datacenter": True}
+    return None
+
+
+def _load_ip_cache():
+    try:
+        return json.loads((STATS_DIR / "ip-info.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_ip_cache(cache):
+    try:
+        STATS_DIR.mkdir(parents=True, exist_ok=True)
+        (STATS_DIR / "ip-info.json").write_text(
+            json.dumps(cache, ensure_ascii=False), encoding="utf-8"
+        )
+    except OSError:
+        logger.exception("Nepodařilo se uložit cache informací o IP adresách.")
+
+
+def _lookup_ip(ip):
+    """Provider and country for one IP via ipwho.is, empty dict on failure."""
+    try:
+        request = urllib.request.Request(
+            f"https://ipwho.is/{ip}",
+            headers={"User-Agent": "sportadmin-stats/1.0"},
+        )
+        with urllib.request.urlopen(request, timeout=3) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        if not data.get("success", True):
+            return {}
+        connection = data.get("connection") or {}
+        provider = connection.get("isp") or connection.get("org") or ""
+        return {
+            "provider": provider,
+            "country": data.get("country_code") or data.get("country") or "",
+            "datacenter": False,
+        }
+    except Exception:
+        return {}
+
+
+def get_ip_info(ips):
+    """Map IP -> {provider, country, datacenter}, cached on disk.
+
+    Známé datacentrové rozsahy se poznají lokálně, ostatní adresy se
+    jednou zeptají služby ipwho.is a výsledek se uloží do cache, takže
+    se každá adresa posílá ven nejvýš jednou.
+    """
+    cache = _load_ip_cache()
+    result = {}
+    to_lookup = []
+    for ip in ips:
+        if not ip or ip in result:
+            continue
+        known = _known_network(ip)
+        if known:
+            result[ip] = known
+        elif ip in cache:
+            result[ip] = cache[ip]
+        elif len(to_lookup) < MAX_IP_LOOKUPS:
+            to_lookup.append(ip)
+            result[ip] = {}
+        else:
+            result[ip] = {}
+    if to_lookup:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for ip, info in zip(to_lookup, pool.map(_lookup_ip, to_lookup)):
+                result[ip] = info
+                if info:
+                    cache[ip] = info
+        _save_ip_cache(cache)
+    return result
 
 
 def _client_ip(request):
@@ -136,6 +246,28 @@ def get_traffic_stats(days=30, selected_day=None):
         except OSError:
             logger.exception("Nepodařilo se přečíst soubor statistik %s.", path)
 
+    recent_rows = sorted(
+        recent_events, key=lambda row: row["viewed_at"], reverse=True
+    )[:200]
+    anonymous_ip_rows = [
+        {"ip": ip, "views": count}
+        for ip, count in by_anonymous_ip.most_common(30)
+    ]
+    ip_info = get_ip_info(
+        [row["ip"] for row in anonymous_ip_rows]
+        + [row["ip"] for row in recent_rows if row["ip"]]
+    )
+    for row in anonymous_ip_rows:
+        info = ip_info.get(row["ip"]) or {}
+        row["provider"] = info.get("provider", "")
+        row["country"] = info.get("country", "")
+        row["datacenter"] = bool(info.get("datacenter"))
+    for row in recent_rows:
+        info = ip_info.get(row["ip"]) or {}
+        row["provider"] = info.get("provider", "")
+        row["country"] = info.get("country", "")
+        row["datacenter"] = bool(info.get("datacenter"))
+
     return {
         "days": days,
         "total_views": total_views,
@@ -152,15 +284,10 @@ def get_traffic_stats(days=30, selected_day=None):
             {"date": day, "views": by_day[day]}
             for day in sorted(by_day, reverse=True)
         ],
-        "anonymous_ip_rows": [
-            {"ip": ip, "views": count}
-            for ip, count in by_anonymous_ip.most_common(30)
-        ],
+        "anonymous_ip_rows": anonymous_ip_rows,
         "anonymous_ips": len(anonymous_ips),
         "anonymous_bot_views": anonymous_bot_views,
         "anonymous_human_views": anonymous_human_views,
         "selected_day": selected_day,
-        "recent_rows": sorted(
-            recent_events, key=lambda row: row["viewed_at"], reverse=True
-        )[:200],
+        "recent_rows": recent_rows,
     }
